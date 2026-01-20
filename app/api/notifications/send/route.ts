@@ -35,11 +35,11 @@ export async function POST(request: NextRequest) {
     
     // Enviar email
     if (type === 'email' || type === 'both') {
-      const emailResult = await sendEmail(
-        candidate.email,
-        subject || 'Actualización de tu aplicación',
-        message
-      );
+      const emailResult = await sendEmail({
+        to: candidate.email,
+        subject: subject || 'Actualización de tu aplicación',
+        html: message,
+      });
       results.email = emailResult;
       
       // Registrar comunicación

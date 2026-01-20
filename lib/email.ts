@@ -30,11 +30,12 @@ function getTransporter() {
   return transporter;
 }
 
-export async function sendEmail(
-  to: string,
-  subject: string,
-  html: string
-) {
+export async function sendEmail(options: {
+  to: string;
+  subject: string;
+  text?: string;
+  html?: string;
+}) {
   const emailTransporter = getTransporter();
   
   if (!emailTransporter) {
@@ -45,9 +46,10 @@ export async function sendEmail(
   try {
     await emailTransporter.sendMail({
       from: process.env.EMAIL_USER,
-      to,
-      subject,
-      html,
+      to: options.to,
+      subject: options.subject,
+      text: options.text,
+      html: options.html || options.text?.replace(/\n/g, '<br>'),
     });
     return { success: true };
   } catch (error) {
@@ -70,11 +72,11 @@ export async function sendApplicationConfirmation(
     <p>Saludos cordiales,<br>Equipo de Recursos Humanos</p>
   `;
 
-  return await sendEmail(
-    candidateEmail,
-    `Confirmación de postulación - ${vacancyTitle}`,
-    html
-  );
+  return await sendEmail({
+    to: candidateEmail,
+    subject: `Confirmación de postulación - ${vacancyTitle}`,
+    html,
+  });
 }
 
 export async function sendInterviewInvitation(
@@ -95,11 +97,11 @@ export async function sendInterviewInvitation(
     <p>Saludos cordiales,<br>Equipo de Recursos Humanos</p>
   `;
 
-  return await sendEmail(
-    candidateEmail,
-    `Invitación a Entrevista - ${vacancyTitle}`,
-    html
-  );
+  return await sendEmail({
+    to: candidateEmail,
+    subject: `Invitación a Entrevista - ${vacancyTitle}`,
+    html,
+  });
 }
 
 export async function sendOfferLetter(
@@ -120,11 +122,11 @@ export async function sendOfferLetter(
     <p>Saludos cordiales,<br>Equipo de Recursos Humanos</p>
   `;
 
-  return await sendEmail(
-    candidateEmail,
-    `Oferta de Trabajo - ${vacancyTitle}`,
-    html
-  );
+  return await sendEmail({
+    to: candidateEmail,
+    subject: `Oferta de Trabajo - ${vacancyTitle}`,
+    html,
+  });
 }
 
 export async function sendEvaluationNotification(
@@ -141,11 +143,11 @@ export async function sendEvaluationNotification(
     <p>Saludos cordiales,<br>Equipo de Recursos Humanos</p>
   `;
 
-  return await sendEmail(
-    candidateEmail,
-    `Actualización - ${vacancyTitle}`,
-    html
-  );
+  return await sendEmail({
+    to: candidateEmail,
+    subject: `Actualización - ${vacancyTitle}`,
+    html,
+  });
 }
 
 export async function sendRejectionNotification(
@@ -163,10 +165,10 @@ export async function sendRejectionNotification(
     <p>Saludos cordiales,<br>Equipo de Recursos Humanos</p>
   `;
 
-  return await sendEmail(
-    candidateEmail,
-    `Actualización - ${vacancyTitle}`,
-    html
-  );
+  return await sendEmail({
+    to: candidateEmail,
+    subject: `Actualización - ${vacancyTitle}`,
+    html,
+  });
 }
 
